@@ -1,0 +1,27 @@
+npm i express openai,dotenv,mongoose,nodemon 
+
+THREAD schema =ONE INDIVIDUAL CONVERSATION
+ ID,TITLE,message->role->user,reply 
+ time staMP updated at,created at
+
+
+ 2->message schema=
+ content 
+ role:user,assistent
+ timestamp;
+
+ ..
+ ...
+routes ->mongoose connections drivers..
+test in routes
+
+
+routes// chats.js
+get->/thread
+get->/thread/:threadid
+ Delete /thread/:/threadid
+ post /chat->message+reply->database
+
+ validate thread id ,message
+ if(threadid )is not present and create new thread
+ save the message ...then response form openai(assistent);;
