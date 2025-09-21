@@ -1,4 +1,9 @@
+# dependencies
 node_modules/
 
-# Environment variables
+# environment variables
 .env
+
+# build files
+dist/
+build/
