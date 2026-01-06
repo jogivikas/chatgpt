@@ -2,12 +2,20 @@ import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect } from "react";
-import {ScaleLoader} from "react-spinners";
+import { useNavigate } from "react-router-dom";
+import { ScaleLoader } from "react-spinners";
 
 function ChatWindow() {
-    const {prompt, setPrompt, reply, setReply, currThreadId, setPrevChats, setNewChat} = useContext(MyContext);
+    const { prompt, setPrompt, reply, setReply, currThreadId, setPrevChats, setNewChat, setUser } = useContext(MyContext);
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        setUser(null);
+        localStorage.removeItem("user");
+        navigate("/");
+    };
 
     const getReply = async () => {
         setLoading(true);
@@ -30,7 +38,7 @@ function ChatWindow() {
             const res = await response.json();
             console.log(res);
             setReply(res.reply);
-        } catch(err) {
+        } catch (err) {
             console.log(err);
         }
         setLoading(false);
@@ -38,12 +46,12 @@ function ChatWindow() {
 
     //Append new chat to prevChats
     useEffect(() => {
-        if(prompt && reply) {
+        if (prompt && reply) {
             setPrevChats(prevChats => (
                 [...prevChats, {
                     role: "user",
                     content: prompt
-                },{
+                }, {
                     role: "assistant",
                     content: reply
                 }]
@@ -67,26 +75,26 @@ function ChatWindow() {
                 </div>
             </div>
             {
-                isOpen && 
+                isOpen &&
                 <div className="dropDown">
                     <div className="dropDownItem"><i class="fa-solid fa-gear"></i> Settings</div>
                     <div className="dropDownItem"><i class="fa-solid fa-cloud-arrow-up"></i> Upgrade plan</div>
-                    <div className="dropDownItem"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</div>
+                    <div className="dropDownItem" onClick={handleLogout}><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</div>
                 </div>
             }
             <Chat></Chat>
 
             <ScaleLoader color="#fff" loading={loading}>
             </ScaleLoader>
-            
+
             <div className="chatInput">
                 <div className="inputBox">
                     <input placeholder="Ask anything"
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter'? getReply() : ''}
+                        onKeyDown={(e) => e.key === 'Enter' ? getReply() : ''}
                     >
-                           
+
                     </input>
                     <div id="submit" onClick={getReply}><i className="fa-solid fa-paper-plane"></i></div>
                 </div>

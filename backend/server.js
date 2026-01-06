@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import Thread from "./models/Thread.js";
+import authRoutes from "./routes/auth.js";
 import chatRoutes from "./routes/chat.js";
 import "dotenv/config";
 import cors from "cors";
@@ -12,6 +13,7 @@ const PORT = 8080;
 app.use(express.json());
 app.use(cors());
 
+app.use("/api/auth", authRoutes);
 app.use("/api", chatRoutes);
 
 app.listen(PORT, () => {
@@ -21,7 +23,7 @@ app.listen(PORT, () => {
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URL);
+    await mongoose.connect(process.env.MONGO_URL, { family: 4 });
     console.log("Connected to MongoDB");
   } catch (err) {
     console.log(err);
