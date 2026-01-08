@@ -9,14 +9,14 @@ const LandingPage = () => {
     return (
         <div className="landing-container">
             <nav className="landing-nav">
-                <div className="logo">AI Bot</div>
+                <div className="logo">AI Chat</div>
                 <div className="nav-links">
                     {user ? (
-                        <Link to="/chat" className="nav-btn signup-link">Go to Chat</Link>
+                        <Link to="/chat" className="nav-btn primary-btn">Go to Chat</Link>
                     ) : (
                         <>
-                            <Link to="/login" className="nav-btn login-link">Login</Link>
-                            <Link to="/signup" className="nav-btn signup-link">Sign Up</Link>
+                            <Link to="/login" className="nav-btn login-btn">Login</Link>
+                            <Link to="/signup" className="nav-btn signup-btn">Sign Up</Link>
                         </>
                     )}
                 </div>
@@ -28,23 +28,18 @@ const LandingPage = () => {
                         Experience the Future of <span className="gradient-text">AI Conversations</span>
                     </h1>
                     <p className="hero-subtitle">
-                        Unlock creativity, productivity, and knowledge with our advanced AI assistant.
-                        Your intelligent companion is just a click away.
+                        Your intelligent AI assistant for productivity, creativity, and knowledge. Start chatting today.
                     </p>
                     <div className="cta-container">
                         {user ? (
                             <Link to="/chat" className="cta-button primary">Launch App</Link>
                         ) : (
                             <>
-                                <Link to="/signup" className="cta-button primary">Get Started</Link>
-                                <Link to="/login" className="cta-button secondary">Log In</Link>
+                                <Link to="/signup" className="cta-button primary">Get Started Free</Link>
+                                <Link to="/login" className="cta-button secondary">Sign In</Link>
                             </>
                         )}
                     </div>
-                </div>
-                <div className="hero-graphic">
-                    <div className="orb orb-1"></div>
-                    <div className="orb orb-2"></div>
                 </div>
             </main>
         </div>
